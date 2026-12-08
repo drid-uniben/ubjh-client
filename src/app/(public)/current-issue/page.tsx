@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import CurrentIssueClient from './CurrentIssueClient';
+import { getVolumeImage } from '@/utils/volumeImageHelper';
 
 interface Props {
   searchParams: Promise<{ issueId?: string; volumeId?: string }>;
@@ -28,7 +29,7 @@ async function getMetadataInfo(issueId?: string, _volumeId?: string) {
       volumeNumber: typeof volume === 'object' ? volume.volumeNumber : '?',
       issueNumber: issue?.issueNumber || '?',
       year: issue?.publishDate ? new Date(issue.publishDate).getFullYear() : '',
-      coverImage: typeof volume === 'object' ? volume.coverImage : '/issue-cover.png',
+      coverImage: getVolumeImage(typeof volume === 'object' ? volume : null, issue?.issueNumber),
       description: issue?.description
     };
   } catch (_e) {
