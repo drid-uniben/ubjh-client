@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { getVolumeImage } from '@/utils/volumeImageHelper';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -37,7 +38,7 @@ export async function generateMetadata(
     const title = article.title;
     const description = (article.abstract || '').substring(0, 160);
     const articleUrl = `${process.env.NEXT_PUBLIC_BASE_URL || 'https://journals.uniben.edu'}/articles/${article._id}`;
-    const coverImage = article.volume?.coverImage || '/issue-cover.png';
+    const coverImage = getVolumeImage(article.volume, article.issue?.issueNumber);
 
     const authorName = article.author && typeof article.author === 'object'
       ? article.author.name
